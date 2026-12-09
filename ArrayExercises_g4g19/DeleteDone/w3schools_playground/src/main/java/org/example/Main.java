@@ -1,29 +1,20 @@
 package org.example;
+class Animal {
+    public void animalSound() {
+        System.out.println("The animal makes a sound");
+    }
+}
 
-
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
+class Dog extends Animal {
+    public void animalSound() {
+        super.animalSound(); // Call the parent method
+        System.out.println("The dog says: bow wow");
+    }
+}
 
 public class Main {
-
     public static void main(String[] args) {
-        System.out.println("Hello world!");
-
-        try (FileInputStream input = new FileInputStream("image.bmp");
-             FileOutputStream output = new FileOutputStream("copy.jpg")) {
-
-            int i;
-            while ((i = input.read()) != -1) {
-                output.write(i);  // write the raw byte to the new file
-            }
-
-            System.out.println("File copied successfully.");
-
-        } catch (IOException e) {
-            System.out.println("Error handling file.");
-        }
-
-
-}
+        Dog myDog = new Dog();
+        myDog.animalSound();
+    }
 }

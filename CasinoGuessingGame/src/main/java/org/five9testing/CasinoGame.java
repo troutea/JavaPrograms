@@ -9,11 +9,11 @@ public class CasinoGame {
     private final Player player;
 
     public CasinoGame(Player player) {
-        this.player = player
+        this.player = player;
     }
 
     public void start() {
-        System.out.println("Welcome to the Casino Number Guessing game " + player.getName() "!");
+        System.out.println("Welcome to the Casino Number Guessing game " + player.getName() + "!");
         boolean keepPlaying = true;
     }
 
