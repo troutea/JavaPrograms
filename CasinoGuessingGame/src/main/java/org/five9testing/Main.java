@@ -1,6 +1,8 @@
 
 package org.five9testing;
 
+import java.util.Scanner;
+
 public class Main {
 
     public enum Difficulty {
@@ -26,5 +28,18 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("Hello world!");
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Enter starting deposit ($): ");
+        double deposit = scanner.nextDouble();
+
+        Player player = new Player(name, deposit);
+        CasinoGame game = new CasinoGame(player);
+        game.start();
+
+        scanner.close();
     }
 }
